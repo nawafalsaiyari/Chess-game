@@ -47,7 +47,4 @@ public class Pawan extends Piece{
 	public String toString() {
 		return (this.color==Color.WHITE)?"P":"p";
 	}
-	/*private boolean canEnpusant() {// complete later
-		return false;
-	}*/
 }
