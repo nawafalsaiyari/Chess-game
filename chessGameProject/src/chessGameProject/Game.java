@@ -74,7 +74,12 @@ public class Game {
 				}
 			}
 			Color opponent=(turn==Color.WHITE)?Color.BLACK:Color.WHITE;
-			if(checkMate(opponent)) {
+			if(inStaleMate(opponent)){
+				board.PrintBoard();
+				System.out.print(opponent+" is in STALEMATE! DRAW!");
+				break;
+			}
+			else if(checkMate(opponent)) {
 				board.PrintBoard();
 				System.out.print("Checkmate! "+ turn+" has won.");
 				break;
@@ -244,6 +249,27 @@ public class Game {
 	public void enpassant(Position from, Position to) {
 		board.move(from, to);
 		board.getBoard()[lastTo.getRow()][lastTo.getColumn()] = null;
+	}
+	public boolean inStaleMate(Color c) {
+		if(inCheck(c))
+			return false;
+		for(int row=0;row<8;row++) {
+			for(int col=0; col<8; col++) {
+				Piece p = board.getBoard()[row][col];
+	            if (p != null && p.color == c) {
+	            	Position from= new Position(row,col);
+	            	for(int ro=0;ro<8;ro++) {
+	            		for(int co=0; co<8;co++) {
+	            			Position to = new Position(ro,co);
+	            			if(((p.legalMove(board.getBoard(), from, to) ||canEnPassant(from,to))//move is legal 
+	                                && !kingNotSafeAfterMove(c,from, to)))// can move
+	            				return false;
+	            		}
+	            	}
+	            }
+			}
+		}
+		return true;
 	}
 }
 
