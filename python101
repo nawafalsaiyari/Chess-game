@@ -1,0 +1,71 @@
+name = input('enter your name')
+print('hello', name)
+
+v = 6
+x = 8
+y = v * x   ;  h=v/x
+y==48
+
+# string is any input btween ""
+#integer is a whole number
+#float has a decimle value 
+#boolean is true or false value
+
+#list 
+nawaf = [170, 17, 72, 'student']
+#index [ind0,ind1,ind2,  ind3]
+print(nawaf)
+print(nawaf[0])
+
+nawaf[1]= 18
+print(nawaf)
+
+nawaf.append(True)
+nawaf.insert(3, 'university')
+print(nawaf)
+
+#tuple
+khalid = ('riyadh', '3/3/2007')
+print(khalid[0])
+
+#dictionary
+mohamed={'name':'mohamed', 'birthdate': '3/3/07', 'birthcity': 'riyadh'}
+print(mohamed['birthcity'])
+print(mohamed.keys)
+
+#conditions
+age = int(input('enter your age'))
+float (age)
+if age > 18:
+    print('welcome')
+else:
+    print('acsess denide')
+
+#loops 
+password = str(input('enter your password'))
+passwordn = str(input('enter password'))
+while password!= passwordn :
+    passwordn =str(input('try again'))
+print('welcom')
+
+for x in range(1,11):
+    print(x)
+
+students= ["khald","saud","nawaf"]
+for n in students:
+    print(n)
+
+
+#functions
+def passwords ():
+    passw =input("enter your password")
+    passwinput = input('enter pass')
+    if passw == passwinput:
+        print('welcom')
+
+    while passw != passwinput:
+        passwinput= input('try again')
+    print('welcom')
+
+
+passwords()
