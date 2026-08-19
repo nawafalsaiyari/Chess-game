@@ -13,7 +13,7 @@ class Board:
         self.initlize_board()
         self.place_pieces()
         self.king_Position= {Color.WHITE: self.find_king_position(Color.WHITE), 
-                             Color.BLACK: self.find_king_position(Color.BLACK)}
+                                Color.BLACK: self.find_king_position(Color.BLACK)}
     def initlize_board(self):
         for r in range(8):
             row=[]
@@ -58,8 +58,7 @@ class Board:
                 p.first=False
         if isinstance(p,Rook) or isinstance(p,Pawn):
             if p.first:
-                p.first=False
-       
+                p.first=False   
     def get_king_position(self,c:Color)->Position:
         return self.king_Position[c]
     def find_king_position(self,color:Color)-> Position:
