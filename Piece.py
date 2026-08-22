@@ -11,10 +11,89 @@ class Piece(ABC):
     @abstractmethod
     def legal_move(self, board, From:Position, to:Position)->bool:
         pass
-
+    @abstractmethod
+    def cannadite_moves(self,board,position)-> list[Position]:
+        pass
     def is_diagonal_path(self, From: Position, to:Position)->bool:
         return abs(From.row-to.row) == abs(From.col- to.col)
-    
+    def possible_moves_diagonally(self,board,position):# Note: change the algorithm
+        list=[]
+        r=1
+        c=1
+        p=None
+        while True: # up right moves
+            try:
+                p=Position(position.row+r,position.col+c)
+            except:
+                p=None
+            if p is not None and self.legal_move(board,position,p):
+                list.append(p)
+                r+=1
+                c+=1
+            else:
+                break
+        r=1
+        c=-1
+        while True:# up left moves
+            try:
+                p=Position(position.row+r,position.col+c)
+            except:
+                p=None
+            if p is not None and self.legal_move(board,position,p):
+                list.append(p)
+                r+=1
+                c-=1
+            else:
+                break
+        r=-1
+        c=1
+        while True:#down right moves
+            try:
+                p=Position(position.row+r,position.col+c)
+            except:
+                p=None
+            if p is not None and self.legal_move(board,position,p):
+                list.append(p)
+                r-=1
+                c+=1
+            else:
+                break
+        r=-1
+        c=-1
+        while True:# down left moves
+            try:
+                p=Position(position.row+r,position.col+c)
+            except:
+                p=None
+            if p is not None and self.legal_move(board,position,p):
+                list.append(p)
+                r-=1
+                c-=1
+            else:
+                break
+        return list
+    def possible_stright_moves(self,board,position):
+        list=[]
+        directions=[(1,0)#up
+                    ,(-1,0)#down
+                    ,(0,1),#right
+                    (0,-1)]#left
+        for row_step, col_step in directions:
+            r= position.row + row_step
+            c= position.col + col_step
+            while True:
+                try:
+                    p= Position(r,c)
+                except:
+                    break
+                if self.legal_move(board,position,p):
+                    list.append(p)
+                else:
+                    break
+                r+=row_step
+                c+=col_step
+        return list
+
     def is_strsight_line(self, From: Position, to:Position)->bool:
         return From.row == to.row or From.col ==to.col
     def is_not_blocked_in_straight_line(self,board:List[List[Piece | None]], From:Position ,to:Position)->bool:

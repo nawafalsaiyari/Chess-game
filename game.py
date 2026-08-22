@@ -160,3 +160,29 @@ class Game:
     def invalid_square(self,color,From):
         p:Piece=self.board.board[From.row][From.col]
         return (p is None or p.color != color)
+    def legal_moves(self , piece:Piece, position):
+        moves=piece.cannadite_moves(self.board.board,position)
+        list= [pos 
+                for pos in moves 
+                if not self.king_not_safe_after_move(piece.color ,position,pos) ]
+        if isinstance(piece, King):# adding castling moves
+            if self.can_castel(piece.color,position,Position(position.row,0)):# queen side 
+                list.append(Position(position.row,2))
+            if self.can_castel(piece.color,position,Position(position.row,7)):# queen side 
+                list.append(Position(position.row,6))
+        if isinstance(piece,Pawn):# adding enpassunt moves
+            step= -1 if piece.color == Color.WHITE else 1
+            try:
+                p1=Position(position.row+step,position.col-1)
+            except:
+                p1=None
+            if p1 is not None and self.can_enpassant(position,p1) and not self.king_not_safe_after_enpassant(piece.color,position,p1):
+                list.append(p1)
+            try:
+                p2=Position(position.row+step,position.col+1)
+            except:
+                p2=None
+            if p2 is not None and self.can_enpassant(position,p2) and not self.king_not_safe_after_enpassant(piece.color,position,p2):
+                list.append(p2)
+
+        return list

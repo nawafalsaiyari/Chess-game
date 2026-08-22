@@ -59,6 +59,13 @@ def draw_pieces(board):
                 image=piece_images[str(piece)]# giving key to the dictonary by toString methode to return the piece's image
                 rect = board_squares[(row,col)]# identfying the rect that holds the piece 
                 win.blit(image,rect)# drawing the image on rect
+#drawing legal moves
+def draw_legal_moves(piece: Piece,position:Position):
+    list= game.legal_moves(piece,position)
+    for pos in list:
+        r=pos.row
+        c=pos.col
+        pygame.draw.circle(win,(60,60,60,140),board_squares[(r,c)].center,10)
 #instantiating promotion variabels
 promotion_menu_surface=pygame.Surface((square_size*4,160))# creating a new surface for promotion
 promotion_menu_rect=promotion_menu_surface.get_rect(center=(320,320))#geting the promotion surface rect
@@ -86,13 +93,14 @@ check=False # check flag
 run = True # a flag for the program
 # Game Loop
 while run:
-    win.fill((0,0,0))# filling the window with black
+    win.fill((140,103,200))# filling the window with black
     current_time=pygame.time.get_ticks()# getting time since pygamr.init() is called in milliseconds
     # event handling
     for event in pygame.event.get():
         if event.type == pygame.QUIT:#closing the window
             run = False
         elif event.type == pygame.MOUSEBUTTONDOWN: #clicking 
+            clicked = True
             mouse_pos= pygame.mouse.get_pos()
             if not checkmate:# if checkmate user can't click the board
                 if(open_promotion_menu): # promotion move 
@@ -182,7 +190,9 @@ while run:
                                     check_time=pygame.time.get_ticks()
                                 else: # regular move
                                     move_sound.play()
-                            starting_square=None # resting selected square after any type of click            
+                            starting_square=None # resting selected square after any type of click inside the board  
+                    else:
+                        starting_square=None #reseting starting square after clicks outside the chess board      
     draw_Board() # drawing the board
     draw_pieces(board) #drawing the pieces
     if checkmate:# checkmate 
@@ -192,9 +202,13 @@ while run:
     if check and current_time-check_time<1000 and not checkmate:# in check and still under one second from that check
         king_pos=game.board.get_king_position(game.turn)
         pygame.draw.rect(win,"red",board_squares[(king_pos.row,king_pos.col)],4)# highligth the king
-    # a square is selceted
+    # a starting square is selceted
     if starting_square is not None: 
-        pygame.draw.rect(win,"green",board_squares[clicked_square],4)# hilight the choosen square
+        r=starting_square.row
+        c=starting_square.col
+        piece= board[r][c]
+        draw_legal_moves(piece,starting_square)
+        pygame.draw.rect(win,"green",board_squares[r,c],4)# hilight the choosen square
     #invalid square
     if invalid:
         if current_time-invalid_time<160:#higlight it for 0.16 seconds

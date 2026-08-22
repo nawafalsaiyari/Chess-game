@@ -37,3 +37,31 @@ class Pawn (Piece):
         return board[to.row][to.col] is None
     def __str__(self):
         return "wP" if self.color == Color.WHITE else "bP"
+    def cannadite_moves(self, board, position):
+        step = -1 if self.color is Color.WHITE else 1
+        p1=p2=p3=p4=None
+        list=[]
+        try:
+            p1=Position(position.row+step,position.col)
+        except ValueError:
+            pass
+        try:
+            p2=Position(position.row+(2*step),position.col)
+        except ValueError:
+            pass
+        try:
+            p3=Position(position.row+step,position.col+1)
+        except ValueError:
+            pass
+        try:
+            p4=Position(position.row+step,position.col-1)
+        except ValueError:
+            pass
+        list.append(p1)
+        list.append(p2)
+        list.append(p3)
+        list.append(p4)
+        for p in [p1,p2,p3,p4]:
+            if p is None or not self.legal_move(board,position,p):
+                list.remove(p)
+        return list
